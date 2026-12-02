@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us &amp; Inquiries — Jihan Dessert</title>
+  <meta name="description" content="Get in touch with Jihan Dessert. Ask questions about custom celebration cakes, bulk orders, delivery schedules, or connect directly via WhatsApp." />
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧁</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Course Project Notice Banner -->
+  <div class="course-notice-bar">
+    <span class="course-notice-badge">University Project</span>
+    <span>Website Development &amp; Management — All contact numbers, address, and social links use editable placeholders.</span>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcement-bar">
+    <span id="announcement-text">✨ Discover something sweet today! Free greeting card on every dessert box order ✨</span>
+    <a href="products.html">Order Now &rarr;</a>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo-wrap" aria-label="Jihan Dessert Homepage">
+        <span class="brand-symbol">🧁</span>
+        <div class="brand-text">
+          <span class="brand-title" data-bind="brand-name">Jihan Dessert</span>
+          <span class="brand-subtitle">Artisan Patisserie</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="products.html" class="nav-link">Our Products</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-icon-btn" data-action="toggle-cart" aria-label="View shopping cart">
+          <span>🛍️</span>
+          <span class="cart-badge-count" style="display: none;">0</span>
+        </button>
+        <a href="products.html" class="btn btn-primary btn-sm">Order Now</a>
+        <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-backdrop"></div>
+
+  <main>
+    <!-- Page Hero Banner -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Contact Us</span>
+        </div>
+        <h1>Get in Touch With Us</h1>
+        <p>Have a question about our menu, special dietary requests, or custom celebration cakes? We'd love to hear from you!</p>
+      </div>
+    </section>
+
+    <!-- Contact Content Section -->
+    <section class="section-py bg-white">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Left: Contact Form -->
+          <div class="contact-card-box">
+            <span class="section-tag">Direct Inquiry</span>
+            <h2 style="font-size: 1.85rem; margin-bottom: 0.75rem;">Send Us A Message</h2>
+            <p style="margin-bottom: 2rem;">
+              Fill out this quick form and our system will format your inquiry into a direct WhatsApp message to our customer service team.
+            </p>
+
+            <form id="contact-order-form">
+              <div class="form-group">
+                <label for="contact-name">Your Full Name *</label>
+                <input type="text" id="contact-name" class="form-control" placeholder="e.g. Sarah Jenkins" required />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-phone">WhatsApp / Phone Number *</label>
+                <input type="tel" id="contact-phone" class="form-control" placeholder="e.g. 08123456789" required />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject">Inquiry Topic</label>
+                <select id="contact-subject" class="form-control">
+                  <option value="General Inquiry">General Question / Menu Inquiry</option>
+                  <option value="Custom Cake Order">Custom Birthday / Celebration Cake</option>
+                  <option value="Bulk & Corporate Order">Bulk Dessert Boxes / Corporate Hampers</option>
+                  <option value="Delivery Schedule Question">Delivery Area & Schedule Question</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">Your Message or Custom Request *</label>
+                <textarea id="contact-message" class="form-control" placeholder="Tell us how we can help make your sweet moment special..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">
+                <span>Send Inquiry via WhatsApp</span>
+                <span class="btn-wa-icon">💬</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Contact Information & Editable Placeholders -->
+          <div>
+            <div class="contact-info-card">
+              <h3>Contact Details</h3>
+
+              <!-- WhatsApp -->
+              <div class="contact-detail-row">
+                <span class="contact-detail-icon">💬</span>
+                <div>
+                  <h4>WhatsApp (Placeholder)</h4>
+                  <p>
+                    <a href="#" data-bind="wa-link" style="color: var(--color-dusty-rose); font-weight: 700;">
+                      <span data-bind="wa-display">+62 812-3456-7890</span> &rarr;
+                    </a>
+                  </p>
+                  <small style="color: var(--color-text-light);">Fastest response for orders &amp; questions.</small>
+                </div>
+              </div>
+
+              <!-- Instagram -->
+              <div class="contact-detail-row">
+                <span class="contact-detail-icon">📷</span>
+                <div>
+                  <h4>Instagram (Placeholder)</h4>
+                  <p>
+                    <a href="#" target="_blank" data-bind="ig-link" style="color: var(--color-dusty-rose); font-weight: 600;">
+                      <span data-bind="ig-handle">@jihandessert</span>
+                    </a>
+                  </p>
+                  <small style="color: var(--color-text-light);">Follow for daily specials and behind-the-scenes.</small>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="contact-detail-row">
+                <span class="contact-detail-icon">✉️</span>
+                <div>
+                  <h4>Email (Placeholder)</h4>
+                  <p>
+                    <a href="#" data-bind="email" style="color: var(--color-text-main);">
+                      <span data-bind="email">hello@jihandessert.com</span>
+                    </a>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Kitchen Address -->
+              <div class="contact-detail-row">
+                <span class="contact-detail-icon">📍</span>
+                <div>
+                  <h4>Kitchen Studio Address (Placeholder)</h4>
+                  <p data-bind="address">Jl. Melati Sweet Lane No. 24, Jakarta Selatan, 12150</p>
+                  <small style="color: var(--color-text-light);">Pickups by appointment or scheduled couriers.</small>
+                </div>
+              </div>
+
+              <!-- Operating Hours -->
+              <div class="contact-detail-row">
+                <span class="contact-detail-icon">🕒</span>
+                <div>
+                  <h4>Operating &amp; Dispatch Hours</h4>
+                  <p data-bind="hours-weekdays">Mon – Fri: 09:00 – 18:00 WIB</p>
+                  <p data-bind="hours-weekends">Sat – Sun: 10:00 – 20:00 WIB</p>
+                </div>
+              </div>
+
+              <!-- Map Placeholder Frame -->
+              <div class="map-placeholder-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126920.28509893967!2d106.75883838407421!3d-6.229379590898683!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e49fe3ddb3%3A0x73d578641e737c3!2sSouth%20Jakarta%2C%20South%20Jakarta%20City%2C%20Jakarta!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" 
+                        width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Kitchen Location Map">
+                </iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div style="margin-top: 5rem;">
+          <div class="section-header">
+            <span class="section-tag">Helpful Information</span>
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know about ordering, delivery, and dessert storage.</p>
+          </div>
+
+          <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;">
+            <div style="background-color: var(--color-surface-soft); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--color-border-light);">
+              <h4 style="color: var(--color-warm-brown); margin-bottom: 0.5rem;">1. How does the WhatsApp ordering system work?</h4>
+              <p style="font-size: 0.925rem; margin: 0;">
+                Simply add your favorite desserts to your basket, click "Review Order", fill in your delivery date and recipient info, and click "Order via WhatsApp". The website automatically generates a neat order summary so our admin can immediately verify availability and send payment details.
+              </p>
+            </div>
+
+            <div style="background-color: var(--color-surface-soft); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--color-border-light);">
+              <h4 style="color: var(--color-warm-brown); margin-bottom: 0.5rem;">2. How many days in advance should I place my order?</h4>
+              <p style="font-size: 0.925rem; margin: 0;">
+                Items marked <strong>In Stock</strong> can be dispatched same-day if ordered before 14:00 WIB. Items marked <strong>Pre-Order 1 Day</strong> or <strong>Pre-Order 2 Days</strong> (such as whole cakes and deluxe hampers) require advance notice so we can bake them fresh.
+              </p>
+            </div>
+
+            <div style="background-color: var(--color-surface-soft); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--color-border-light);">
+              <h4 style="color: var(--color-warm-brown); margin-bottom: 0.5rem;">3. What delivery services do you use?</h4>
+              <p style="font-size: 0.925rem; margin: 0;">
+                To guarantee our delicate cakes and puddings arrive in pristine condition, we recommend Instant Couriers (Gojek / GrabExpress Car or Bike with insulated bag). You may also arrange self-pickup at our kitchen studio.
+              </p>
+            </div>
+
+            <div style="background-color: var(--color-surface-soft); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--color-border-light);">
+              <h4 style="color: var(--color-warm-brown); margin-bottom: 0.5rem;">4. Can I include a personalized greeting card?</h4>
+              <p style="font-size: 0.925rem; margin: 0;">
+                Yes! Every order can include a customized greeting card. Just write your heartfelt message in the "Special Note / Greeting Card" field during checkout, and we will handwrite or print it on our signature blush stationery.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <a href="index.html" class="brand-logo-wrap" style="margin-bottom: 1rem;">
+            <span class="brand-symbol">🧁</span>
+            <div class="brand-text">
+              <span class="brand-title" style="color: #FFF;" data-bind="brand-name">Jihan Dessert</span>
+              <span class="brand-subtitle">Artisan Patisserie</span>
+            </div>
+          </a>
+          <p>Artisanal bakery dedicated to creating sweet, memorable moments with hand-crafted cakes, dessert boxes, and cookies.</p>
+          <div class="social-links">
+            <a href="#" target="_blank" data-bind="ig-link" class="social-btn" title="Instagram" aria-label="Instagram">📷</a>
+            <a href="#" target="_blank" data-bind="wa-link" class="social-btn" title="WhatsApp" aria-label="WhatsApp">💬</a>
+            <a href="mailto:hello@jihandessert.com" data-bind="email" class="social-btn" title="Email" aria-label="Email">✉️</a>
+          </div>
+        </div>
+
+        <div class="footer-col footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Our Products</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="cart.html">View Cart</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-links">
+          <h4>Dessert Menu</h4>
+          <ul>
+            <li><a href="products.html">Artisan Cakes</a></li>
+            <li><a href="products.html">Dessert Boxes</a></li>
+            <li><a href="products.html">Soft Cookies &amp; Macarons</a></li>
+            <li><a href="products.html">Puddings &amp; Parfaits</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Order &amp; Inquiries</h4>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📍</span>
+            <div>
+              <strong style="color: #FFF;">Kitchen Address (Placeholder):</strong>
+              <p data-bind="address">Jl. Melati Sweet Lane No. 24, Jakarta Selatan, 12150</p>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">💬</span>
+            <div>
+              <strong style="color: #FFF;">WhatsApp (Placeholder):</strong>
+              <p><a href="#" data-bind="wa-link"><span data-bind="wa-display">+62 812-3456-7890</span></a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span data-bind="current-year">2026</span> <strong data-bind="brand-name">Jihan Dessert</strong>. All rights reserved.</div>
+        <div class="footer-project-tag">Course Project: Website Development and Management</div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="js/config.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+/**
+ * ==========================================================================
+ * JIHAN DESSERT — RESPONSIVE MEDIA QUERIES & MOBILE OPTIMIZATIONS
+ * ==========================================================================
+ */
+
+/* Breakpoint: Tablets and below (<= 1024px) */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .hero-ctas, .hero-perks {
+    justify-content: center;
+  }
+
+  .hero-image-card img {
+    height: 380px;
+  }
+
+  .home-about-grid, .about-story-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .home-about-media {
+    order: -1;
+  }
+
+  .home-about-img, .about-story-media img {
+    height: 340px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .cart-checkout-grid, .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .quickview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quickview-image-wrap {
+    height: 260px;
+  }
+
+  .quickview-details {
+    padding: 1.5rem;
+  }
+}
+
+/* Breakpoint: Mobile Navigation Transition (<= 860px) */
+@media (max-width: 860px) {
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 290px;
+    height: 100vh;
+    background-color: var(--color-white);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 5rem 2rem 2rem;
+    box-shadow: var(--shadow-lg);
+    z-index: 98;
+    transition: right var(--transition-smooth);
+    gap: 1.25rem;
+  }
+
+  .nav-menu.nav-open {
+    right: 0;
+  }
+
+  .nav-backdrop.is-active {
+    display: block;
+  }
+
+  .nav-toggle {
+    display: flex;
+    z-index: 99;
+  }
+
+  .nav-toggle.is-active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+
+  .nav-toggle.is-active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle.is-active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+
+  .nav-link {
+    font-size: 1.1rem;
+    width: 100%;
+    border-bottom: 1px solid var(--color-border-light);
+    padding-bottom: 0.75rem;
+  }
+
+  .promo-cta-section {
+    margin: 0 1rem;
+  }
+
+  .catalog-search-sort-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input-wrap {
+    max-width: 100%;
+  }
+
+  .sort-select-wrap {
+    justify-content: space-between;
+  }
+}
+
+/* Breakpoint: Mobile screens (<= 640px) */
+@media (max-width: 640px) {
+  .section-py {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-float-card {
+    display: none;
+  }
+
+  .hero-perks {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vision-mission-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-features-list {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* Cart Table responsive transformation */
+  .cart-table thead {
+    display: none;
+  }
+
+  .cart-table, .cart-table tbody, .cart-table-row {
+    display: block;
+    width: 100%;
+  }
+
+  .cart-table-row {
+    padding: 1rem 0;
+    position: relative;
+  }
+
+  .cart-product-cell {
+    padding-bottom: 0.75rem;
+  }
+
+  .cart-price-cell {
+    display: inline-block;
+    margin-right: 1.5rem;
+  }
+
+  .cart-price-cell::before {
+    content: "Unit: ";
+    font-weight: 400;
+    color: var(--color-text-light);
+    font-size: 0.8rem;
+  }
+
+  .cart-qty-cell {
+    display: inline-block;
+    margin-right: 1.5rem;
+  }
+
+  .cart-total-cell {
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  .cart-total-cell::before {
+    content: "Subtotal: ";
+    font-weight: 500;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+  }
+
+  .cart-action-cell {
+    position: absolute;
+    top: 1rem;
+    right: 0;
+  }
+
+  .cart-drawer {
+    max-width: 100%;
+  }
+
+  .quickview-order-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .qty-picker {
+    justify-content: center;
+  }
+
+  .confirm-actions {
+    flex-direction: column;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .toast-item {
+    min-width: unset;
+    width: 100%;
+  }
+}
