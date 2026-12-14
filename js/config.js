@@ -22,12 +22,12 @@ const JIHAN_CONFIG = {
   // Editable Contact Placeholders
   contact: {
     // Replace with real WhatsApp number (use country code without '+' or '0', e.g., '6281234567890')
-    whatsappNumber: "6281234567890", // [PLACEHOLDER: Enter WhatsApp number here]
-    whatsappDisplay: "+62 812-3456-7890", // [PLACEHOLDER: Formatted display text]
+    whatsappNumber: "6285710847616",
+    whatsappDisplay: "+62 857-1084-7616",
     
     // Replace with real Instagram username
-    instagramHandle: "@jihandessert", // [PLACEHOLDER: Enter Instagram handle]
-    instagramUrl: "https://instagram.com/jihandessert", // [PLACEHOLDER: Link to Instagram]
+    instagramHandle: "@ja_dessert22",
+    instagramUrl: "https://www.instagram.com/ja_dessert22?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==https://www.instagram.com/ja_dessert22?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==",
 
     // Business Email
     email: "hello@jihandessert.com", // [PLACEHOLDER: Business Email]
