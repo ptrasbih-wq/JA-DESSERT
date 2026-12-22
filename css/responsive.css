@@ -256,3 +256,30 @@
     width: 100%;
   }
 }
+
+
+/* Admin Panel Responsive Adjustments */
+@media (max-width: 960px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-image-preview-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-modal-dialog {
+    padding: 1.5rem;
+  }
+}

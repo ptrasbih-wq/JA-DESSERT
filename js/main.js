@@ -151,52 +151,70 @@ function initPlaceholderBindings() {
 }
 
 /* ==========================================================================
+   HTML ESCAPING HELPER
+   ========================================================================== */
+function escapeHTML(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/* ==========================================================================
    HOMEPAGE: FEATURED PRODUCTS
    ========================================================================== */
 function renderFeaturedProducts() {
   const container = document.getElementById("featured-products-grid");
   if (!container) return;
 
-  const featured = JIHAN_PRODUCTS.filter(p => p.isFeatured).slice(0, 6);
+  const featured = JIHAN_PRODUCTS.filter(p => p.isFeatured);
+  const itemsToShow = featured.length > 0 ? featured.slice(0, 6) : JIHAN_PRODUCTS.slice(0, 6);
 
-  container.innerHTML = featured.map(product => createProductCardHTML(product)).join("");
+  container.innerHTML = itemsToShow.map(product => createProductCardHTML(product)).join("");
 }
 
 /* ==========================================================================
    REUSABLE PRODUCT CARD GENERATOR
    ========================================================================== */
 function createProductCardHTML(product) {
-  const badgeHTML = product.badge ? `<span class="product-badge">${product.badge}</span>` : "";
-  const availabilityBadge = product.availability.includes("Pre-Order") 
-    ? `<span class="product-avail-badge badge-preorder">🕒 ${product.availability}</span>`
-    : `<span class="product-avail-badge badge-instock">● ${product.availability}</span>`;
+  const isOut = product.inStock === false || product.availability === "Out of Stock";
+  const badgeHTML = product.badge ? `<span class="product-badge">${escapeHTML(product.badge)}</span>` : "";
+  const availabilityBadge = isOut
+    ? `<span class="product-avail-badge badge-outofstock">● ${escapeHTML(product.availability)}</span>`
+    : product.availability.includes("Pre-Order")
+      ? `<span class="product-avail-badge badge-preorder">🕒 ${escapeHTML(product.availability)}</span>`
+      : `<span class="product-avail-badge badge-instock">● ${escapeHTML(product.availability)}</span>`;
+
+  const actionButton = isOut
+    ? `<button class="btn btn-outline btn-sm btn-add-cart" disabled aria-disabled="true" style="opacity: 0.6; cursor: not-allowed;">Out of Stock</button>`
+    : `<button class="btn btn-primary btn-sm btn-add-cart" onclick="jihanCart.addItem('${escapeHTML(product.id)}')" aria-label="Add ${escapeHTML(product.name)} to cart"><span>+ Add to Cart</span></button>`;
 
   return `
-    <article class="product-card" data-id="${product.id}" data-category="${product.categorySlug}">
+    <article class="product-card" data-id="${escapeHTML(product.id)}" data-category="${escapeHTML(product.categorySlug)}">
       <div class="product-image-container">
-        <img src="${product.image}" alt="${product.name}" class="product-image" loading="lazy" />
+        <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" class="product-image" loading="lazy" />
         ${badgeHTML}
-        <button class="product-quick-view-btn" onclick="openProductQuickView('${product.id}')" aria-label="Quick View of ${product.name}">
+        <button class="product-quick-view-btn" onclick="openProductQuickView('${escapeHTML(product.id)}')" aria-label="Quick View of ${escapeHTML(product.name)}">
           Quick View
         </button>
       </div>
 
       <div class="product-content">
         <div class="product-meta">
-          <span class="product-category">${product.category}</span>
+          <span class="product-category">${escapeHTML(product.category)}</span>
           ${availabilityBadge}
         </div>
-        <h3 class="product-title">${product.name}</h3>
-        <p class="product-description">${product.shortDesc}</p>
+        <h3 class="product-title">${escapeHTML(product.name)}</h3>
+        <p class="product-description">${escapeHTML(product.shortDesc)}</p>
         
         <div class="product-footer">
           <div class="product-price-wrap">
             <span class="product-price-label">Price</span>
             <span class="product-price">${formatRupiah(product.price)}</span>
           </div>
-          <button class="btn btn-primary btn-sm btn-add-cart" onclick="jihanCart.addItem('${product.id}')" aria-label="Add ${product.name} to cart">
-            <span>+ Add to Cart</span>
-          </button>
+          ${actionButton}
         </div>
       </div>
     </article>
@@ -339,47 +357,55 @@ function openProductQuickView(productId) {
   const modal = document.getElementById("quickview-modal-container");
   if (!container || !modal) return;
 
+  const isOut = product.inStock === false || product.availability === "Out of Stock";
+
   container.innerHTML = `
     <div class="quickview-grid">
       <div class="quickview-image-wrap">
-        <img src="${product.image}" alt="${product.name}" class="quickview-img" />
-        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+        <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" class="quickview-img" />
+        ${product.badge ? `<span class="product-badge">${escapeHTML(product.badge)}</span>` : ''}
       </div>
 
       <div class="quickview-details">
-        <span class="quickview-category">${product.category}</span>
-        <h2 class="quickview-title">${product.name}</h2>
+        <span class="quickview-category">${escapeHTML(product.category)}</span>
+        <h2 class="quickview-title">${escapeHTML(product.name)}</h2>
         <div class="quickview-price">${formatRupiah(product.price)}</div>
-        <p class="quickview-desc">${product.fullDesc}</p>
+        <p class="quickview-desc">${escapeHTML(product.fullDesc)}</p>
 
         <div class="quickview-specs">
           <div class="spec-row">
             <span class="spec-label">Serving:</span>
-            <span class="spec-val">${product.details.portion}</span>
+            <span class="spec-val">${escapeHTML(product.details.portion)}</span>
           </div>
           <div class="spec-row">
             <span class="spec-label">Ingredients:</span>
-            <span class="spec-val">${product.details.ingredients}</span>
+            <span class="spec-val">${escapeHTML(product.details.ingredients)}</span>
           </div>
           <div class="spec-row">
             <span class="spec-label">Allergens:</span>
-            <span class="spec-val allergen-highlight">${product.details.allergens}</span>
+            <span class="spec-val allergen-highlight">${escapeHTML(product.details.allergens)}</span>
           </div>
           <div class="spec-row">
             <span class="spec-label">Storage:</span>
-            <span class="spec-val">${product.details.storage}</span>
+            <span class="spec-val">${escapeHTML(product.details.storage)}</span>
           </div>
         </div>
 
         <div class="quickview-order-bar">
-          <div class="qty-picker">
-            <button class="qty-picker-btn" onclick="updateQuickViewQty(-1)" aria-label="Decrease quantity">−</button>
-            <span id="quickview-qty-display" class="qty-picker-val">1</span>
-            <button class="qty-picker-btn" onclick="updateQuickViewQty(1)" aria-label="Increase quantity">+</button>
-          </div>
-          <button class="btn btn-primary btn-add-modal" onclick="addCurrentQuickViewToCart()">
-            <span>Add to Cart</span>
-          </button>
+          ${isOut ? `
+            <button class="btn btn-outline btn-add-modal" disabled aria-disabled="true" style="opacity: 0.6; cursor: not-allowed;">
+              <span>Currently Out of Stock</span>
+            </button>
+          ` : `
+            <div class="qty-picker">
+              <button class="qty-picker-btn" onclick="updateQuickViewQty(-1)" aria-label="Decrease quantity">−</button>
+              <span id="quickview-qty-display" class="qty-picker-val">1</span>
+              <button class="qty-picker-btn" onclick="updateQuickViewQty(1)" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn btn-primary btn-add-modal" onclick="addCurrentQuickViewToCart()">
+              <span>Add to Cart</span>
+            </button>
+          `}
         </div>
       </div>
     </div>

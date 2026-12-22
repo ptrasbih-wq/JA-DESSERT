@@ -1,13 +1,16 @@
 /**
  * ==========================================================================
- * JIHAN DESSERT — PRODUCT CATALOG DATA
+ * JIHAN DESSERT — PRODUCT CATALOG DATA & LOCALSTORAGE STORE
  * ==========================================================================
- * Official Jihan Dessert menu featuring authentic product photography,
- * menu names, descriptions, dietary details, and Indonesian Rupiah (IDR) pricing.
+ * Default catalog data paired with LocalStorage persistence so changes made
+ * in admin.html (Add, Edit, Delete, Reset) sync live with index.html,
+ * products.html, and cart.js in the same browser.
  * ==========================================================================
  */
 
-const JIHAN_PRODUCTS = [
+const JIHAN_PRODUCTS_STORAGE_KEY = "jihan_dessert_products_v1";
+
+const DEFAULT_JIHAN_PRODUCTS = [
   {
     id: "jd-001",
     name: "Regal Cheesecake",
@@ -130,10 +133,98 @@ const JIHAN_PRODUCTS = [
   }
 ];
 
-// Available categories for filtering
-const JIHAN_CATEGORIES = [
-  { id: "all", name: "All Desserts", count: JIHAN_PRODUCTS.length },
-  { id: "cheesecake-cups", name: "Cheesecake Cups", count: JIHAN_PRODUCTS.filter(p => p.categorySlug === "cheesecake-cups").length },
-  { id: "brownies-cups", name: "Brownies Cups", count: JIHAN_PRODUCTS.filter(p => p.categorySlug === "brownies-cups").length },
-  { id: "dessert-boxes", name: "Dessert Boxes", count: JIHAN_PRODUCTS.filter(p => p.categorySlug === "dessert-boxes").length }
-];
+function slugifyCategory(name) {
+  return String(name || "desserts")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "desserts";
+}
+
+function normalizeProductRecord(item) {
+  const category = (item.category || "Dessert Cups").trim();
+  const availability = (item.availability || "In Stock").trim();
+  const details = item.details || {};
+  return {
+    id: item.id || `jd-${Date.now()}`,
+    name: String(item.name || "Untitled Dessert").trim(),
+    category,
+    categorySlug: item.categorySlug || slugifyCategory(category),
+    price: Math.max(0, Number(item.price) || 0),
+    shortDesc: String(item.shortDesc || "").trim(),
+    fullDesc: String(item.fullDesc || item.shortDesc || "").trim(),
+    image: String(item.image || "assets/images/cheesecuit.jpg").trim(),
+    badge: String(item.badge || "").trim(),
+    availability,
+    inStock: availability !== "Out of Stock",
+    isFeatured: Boolean(item.isFeatured),
+    details: {
+      portion: String(details.portion || "1 serving").trim(),
+      ingredients: String(details.ingredients || "-").trim(),
+      allergens: String(details.allergens || "-").trim(),
+      storage: String(details.storage || "Keep refrigerated (2°C – 4°C).").trim()
+    }
+  };
+}
+
+function loadJihanProducts() {
+  try {
+    const raw = localStorage.getItem(JIHAN_PRODUCTS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return parsed.map(normalizeProductRecord);
+      }
+    }
+  } catch (e) {
+    console.warn("Could not load products from localStorage:", e);
+  }
+  return DEFAULT_JIHAN_PRODUCTS.map(p => normalizeProductRecord({ ...p, details: { ...p.details } }));
+}
+
+function buildJihanCategories(products) {
+  const map = new Map();
+  products.forEach(p => {
+    const slug = p.categorySlug || slugifyCategory(p.category);
+    if (!map.has(slug)) {
+      map.set(slug, { id: slug, name: p.category, count: 0 });
+    }
+    map.get(slug).count += 1;
+  });
+
+  return [
+    { id: "all", name: "All Desserts", count: products.length },
+    ...Array.from(map.values())
+  ];
+}
+
+// Active product catalog and categories (kept in sync with LocalStorage)
+let JIHAN_PRODUCTS = loadJihanProducts();
+let JIHAN_CATEGORIES = buildJihanCategories(JIHAN_PRODUCTS);
+
+function refreshProductMemory(products) {
+  const normalized = products.map(normalizeProductRecord);
+  JIHAN_PRODUCTS.splice(0, JIHAN_PRODUCTS.length, ...normalized);
+  const categories = buildJihanCategories(JIHAN_PRODUCTS);
+  JIHAN_CATEGORIES.splice(0, JIHAN_CATEGORIES.length, ...categories);
+}
+
+function saveJihanProducts(products) {
+  refreshProductMemory(products);
+  try {
+    localStorage.setItem(JIHAN_PRODUCTS_STORAGE_KEY, JSON.stringify(JIHAN_PRODUCTS));
+    return true;
+  } catch (e) {
+    console.error("Failed to save products to localStorage:", e);
+    return false;
+  }
+}
+
+function resetJihanProducts() {
+  try {
+    localStorage.removeItem(JIHAN_PRODUCTS_STORAGE_KEY);
+  } catch (e) {
+    console.warn("Could not remove products key from localStorage:", e);
+  }
+  refreshProductMemory(DEFAULT_JIHAN_PRODUCTS.map(p => ({ ...p, details: { ...p.details } })));
+}

@@ -57,6 +57,10 @@ class JihanCartManager {
       console.error("Product not found with id:", productId);
       return;
     }
+    if (product.inStock === false || product.availability === "Out of Stock") {
+      this.showToast(`Sorry, ${product.name} is currently out of stock.`, "warning");
+      return;
+    }
 
     const existingIndex = this.cart.findIndex(item => item.id === productId);
 
