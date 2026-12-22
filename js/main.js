@@ -76,17 +76,43 @@ function initNavbar() {
     document.body.classList.remove("nav-locked");
   }
 
-  // Highlight active link based on pathname
-  const currentPath = window.location.pathname.split("/").pop() || "index.html";
+  // Highlight active link based on clean URL or .html pathname
+  const normalizeRoute = (path) => {
+    const clean = String(path || "")
+      .split("?")[0]
+      .split("#")[0]
+      .replace(/^\/+|\/+$/g, "")
+      .replace(/\.html$/i, "");
+    return clean === "" ? "index" : clean;
+  };
+
+  const currentRoute = normalizeRoute(window.location.pathname.split("/").pop());
   const navLinks = document.querySelectorAll(".nav-link");
   navLinks.forEach(link => {
     const href = link.getAttribute("href");
-    if (href === currentPath || (currentPath === "" && href === "index.html")) {
+    if (normalizeRoute(href) === currentRoute) {
       link.classList.add("active");
     } else {
       link.classList.remove("active");
     }
   });
+
+  // Fallback for opening HTML files directly via file:// protocol in Explorer
+  if (window.location.protocol === "file:") {
+    const fileMap = {
+      "/": "index.html",
+      "/about": "about.html",
+      "/products": "products.html",
+      "/gallery": "gallery.html",
+      "/contact": "contact.html",
+      "/cart": "cart.html",
+      "/admin": "admin.html"
+    };
+    document.querySelectorAll("a[href^='/']").forEach(anchor => {
+      const target = fileMap[anchor.getAttribute("href")];
+      if (target) anchor.setAttribute("href", target);
+    });
+  }
 }
 
 /* ==========================================================================

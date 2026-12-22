@@ -50,7 +50,7 @@ const JIHAN_CONFIG = {
     enabled: true,
     text: "✨ Discover something sweet today! Free greeting card on every dessert box order ✨",
     linkText: "Order Now",
-    linkUrl: "products.html"
+    linkUrl: "/products"
   },
 
   // Currency & Formatting

@@ -144,6 +144,10 @@ class JihanCartManager {
   injectCartDrawer() {
     if (document.getElementById("cart-drawer-container")) return;
 
+    const isFile = window.location.protocol === "file:";
+    const cartHref = isFile ? "cart.html" : "/cart";
+    const productsHref = isFile ? "products.html" : "/products";
+
     const drawerHTML = `
       <div id="cart-drawer-container">
         <div id="cart-drawer-backdrop" class="cart-drawer-backdrop" onclick="jihanCart.closeDrawer()"></div>
@@ -168,7 +172,7 @@ class JihanCartManager {
             </div>
             <p class="cart-delivery-note">✨ Delivery fee calculated at checkout based on distance.</p>
             <div class="cart-drawer-actions">
-              <a href="cart.html" class="btn btn-outline btn-block">Review Order Details</a>
+              <a href="${cartHref}" class="btn btn-outline btn-block">Review Order Details</a>
               <button class="btn btn-primary btn-block btn-wa-checkout" onclick="jihanCart.proceedQuickWhatsApp()">
                 <span>Order via WhatsApp</span>
                 <span class="btn-wa-icon">💬</span>
@@ -190,12 +194,13 @@ class JihanCartManager {
     if (!body || !footer) return;
 
     if (this.cart.length === 0) {
+      const productsHref = window.location.protocol === "file:" ? "products.html" : "/products";
       body.innerHTML = `
         <div class="cart-empty-state">
           <div class="cart-empty-icon">🍰</div>
           <h3>Your basket is empty</h3>
           <p>Treat yourself or someone special to our freshly baked desserts today!</p>
-          <a href="products.html" class="btn btn-secondary" onclick="jihanCart.closeDrawer()">Explore Our Menu</a>
+          <a href="${productsHref}" class="btn btn-secondary" onclick="jihanCart.closeDrawer()">Explore Our Menu</a>
         </div>
       `;
       footer.style.display = "none";
@@ -284,8 +289,8 @@ class JihanCartManager {
       return;
     }
 
-    // Direct user to cart.html for full checkout details, or open formatted dialog
-    window.location.href = "cart.html";
+    // Direct user to checkout page without .html on web servers (with file:// fallback)
+    window.location.href = window.location.protocol === "file:" ? "cart.html" : "/cart";
   }
 
   // Format the complete order into a professional WhatsApp text message
