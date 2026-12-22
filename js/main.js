@@ -157,7 +157,7 @@ function renderFeaturedProducts() {
   const container = document.getElementById("featured-products-grid");
   if (!container) return;
 
-  const featured = JIHAN_PRODUCTS.filter(p => p.isFeatured).slice(0, 4);
+  const featured = JIHAN_PRODUCTS.filter(p => p.isFeatured).slice(0, 6);
 
   container.innerHTML = featured.map(product => createProductCardHTML(product)).join("");
 }
@@ -415,58 +415,40 @@ function closeProductQuickView(e) {
    ========================================================================== */
 const JIHAN_GALLERY = [
   {
-    title: "Signature Tiramisu Box",
-    caption: "Layered with love, espresso & velvety mascarpone",
+    title: "Regal Cheesecake",
+    caption: "Layered Marie Regal crumbs with smooth cream cheese — Rp 13.000",
+    category: "cheesecake-cups",
+    img: "assets/images/regal-cheesecake.jpg"
+  },
+  {
+    title: "Red Velvet Cheesecake",
+    caption: "Rich red velvet crumbs & silky cream cheese layers — Rp 13.000",
+    category: "cheesecake-cups",
+    img: "assets/images/red-velvet-cheesecake.jpg"
+  },
+  {
+    title: "Melty Cheese Brownies",
+    caption: "Fudgy chocolate brownies with melted chocolate & grated cheese — Rp 13.000",
+    category: "brownies-cups",
+    img: "assets/images/melty-cheese-brownies.jpg"
+  },
+  {
+    title: "Cheese Oreo Brownies",
+    caption: "Chocolate brownies with half Oreo & half grated cheese topping — Rp 13.000",
+    category: "brownies-cups",
+    img: "assets/images/cheese-oreo-brownies.jpg"
+  },
+  {
+    title: "Oreo Cheesecake",
+    caption: "Creamy Oreo layers crowned with a classic Oreo cookie — Rp 13.000",
+    category: "cheesecake-cups",
+    img: "assets/images/oreo-cheesecake.jpg"
+  },
+  {
+    title: "Cheesecuit",
+    caption: "Signature square dessert box with cocoa or cheese & Oreo — Rp 13.000",
     category: "dessert-boxes",
-    img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    title: "Dark Chocolate Ganache Dream",
-    caption: "Rich 70% Belgian chocolate luxury slice",
-    category: "artisan-cakes",
-    img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    title: "Rose Berry Chiffon Celebration",
-    caption: "Handcrafted blush floral cake for birthdays",
-    category: "celebration",
-    img: "https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    title: "Artisan Macaron Palette",
-    caption: "French delicate almond shells with fruit curds",
-    category: "cookies-macarons",
-    img: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    title: "Fresh Berry Shortcake",
-    caption: "Japanese sponge with whipped cream and sweet strawberries",
-    category: "artisan-cakes",
-    img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    title: "Chunky NYC Cookies Fresh Out of Oven",
-    caption: "Golden crisp on the outside, molten gooey inside",
-    category: "cookies-macarons",
-    img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    title: "Silky Mango Vanilla Panna Cotta",
-    caption: "Infused with Madagascar vanilla and fresh mango coulis",
-    category: "puddings",
-    img: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    title: "Bespoke Sweet Hamper Packaging",
-    caption: "Elegant ribbons and personalized handwritten gift cards",
-    category: "celebration",
-    img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    title: "Caramelized Basque Burnt Cheesecake",
-    caption: "Smoky caramelized top with creamy molten center",
-    category: "artisan-cakes",
-    img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=1000&q=80"
+    img: "assets/images/cheesecuit.jpg"
   }
 ];
 
@@ -496,18 +478,21 @@ function renderGalleryGrid() {
     ? JIHAN_GALLERY 
     : JIHAN_GALLERY.filter(item => item.category === activeGalleryFilter);
 
-  container.innerHTML = items.map((item, index) => `
-    <div class="gallery-card" onclick="openLightbox(${index})" data-index="${index}">
-      <div class="gallery-img-wrapper">
-        <img src="${item.img}" alt="${item.title}" class="gallery-img" loading="lazy" />
-        <div class="gallery-overlay">
-          <span class="gallery-zoom-icon">🔍</span>
-          <h4 class="gallery-card-title">${item.title}</h4>
-          <p class="gallery-card-caption">${item.caption}</p>
+  container.innerHTML = items.map((item) => {
+    const originalIndex = JIHAN_GALLERY.indexOf(item);
+    return `
+      <div class="gallery-card" onclick="openLightbox(${originalIndex})" data-index="${originalIndex}">
+        <div class="gallery-img-wrapper">
+          <img src="${item.img}" alt="${item.title}" class="gallery-img" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-zoom-icon">🔍</span>
+            <h4 class="gallery-card-title">${item.title}</h4>
+            <p class="gallery-card-caption">${item.caption}</p>
+          </div>
         </div>
       </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
 function initGalleryLightbox() {
